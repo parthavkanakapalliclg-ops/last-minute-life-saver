@@ -91,13 +91,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Core Functions
     function addTask() {
         const title = document.getElementById('taskTitle').value;
+        const details = document.getElementById('taskDetails').value;
         const deadline = document.getElementById('taskDeadline').value;
+        const effortInput = document.getElementById('taskEffort').value;
 
         const newTask = {
             id: Date.now().toString(),
             title,
+            details,
             deadline,
-            effort: "Estimating...", // Placeholder until AI estimates
+            effort: effortInput ? parseFloat(effortInput) : "Estimating...", 
             createdAt: new Date().toISOString()
         };
 
@@ -105,10 +108,13 @@ document.addEventListener('DOMContentLoaded', () => {
         saveTasks();
         renderTasks();
         taskForm.reset();
-        showToast('Task added! AI is estimating effort...');
         
-        // Trigger AI estimation in the background
-        estimateTaskEffort(newTask.id);
+        if (effortInput) {
+            showToast('Task added!');
+        } else {
+            showToast('Task added! AI is estimating effort...');
+            estimateTaskEffort(newTask.id); // Trigger AI estimation in the background
+        }
     }
 
     function deleteTask(id) {
@@ -294,6 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const prompt = `
             You are an expert productivity coach. The user has a task: "${task.title}".
             The deadline is ${task.deadline} and they estimate it will take ${task.effort} hours.
+            ${task.details ? `\nAdditional requirements from user:\n${task.details}\n` : ''}
             
             Break this task down into 3 to 5 small, highly actionable steps to help them overcome procrastination and get started immediately.
             Provide the response in Markdown format. Be encouraging but concise.
