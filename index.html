@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Last-Minute Life Saver</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="material-icons-round logo-icon">bolt</span>
+                <h1>Life Saver</h1>
+            </div>
+            <button id="settingsBtn" class="icon-btn" title="Settings">
+                <span class="material-icons-round">settings</span>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Add Task Section -->
+            <section class="add-task-card glass-panel">
+                <h2>Add New Task</h2>
+                <form id="taskForm">
+                    <div class="input-group">
+                        <input type="text" id="taskTitle" placeholder="What do you need to do?" required autocomplete="off">
+                    </div>
+                    <div class="row">
+                        <div class="input-group">
+                            <label for="taskDeadline">Deadline</label>
+                            <input type="datetime-local" id="taskDeadline" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="primary-btn">
+                        <span class="material-icons-round">add</span> Add Task
+                    </button>
+                </form>
+            </section>
+
+            <!-- Task List Section -->
+            <section class="task-list-section">
+                <div class="section-header">
+                    <h2>Your Tasks</h2>
+                    <button id="prioritizeBtn" class="ai-btn" title="Let AI Prioritize">
+                        <span class="material-icons-round">auto_awesome</span> AI Prioritize
+                    </button>
+                </div>
+                
+                <div class="loader-container hidden" id="aiLoader">
+                    <div class="spinner"></div>
+                    <p>AI is thinking...</p>
+                </div>
+
+                <div id="taskList" class="task-list">
+                    <!-- Tasks will be injected here by JS -->
+                    <div class="empty-state">
+                        <span class="material-icons-round">task_alt</span>
+                        <p>No tasks yet. Add one above to get started!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-btn"><span class="material-icons-round">close</span></button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Enter your Google Gemini API Key to enable AI features (AI Breakdown & Prioritization). Your key is stored securely in your browser's local storage and is never sent to our servers.</p>
+                <div class="input-group">
+                    <label for="apiKey">Gemini API Key</label>
+                    <input type="password" id="apiKey" placeholder="AIzaSy...">
+                </div>
+                <div class="input-group">
+                    <label for="modelSelect">Preferred AI Model</label>
+                    <div class="row">
+                        <select id="modelSelect" style="flex: 1; padding: 0.75rem 1rem; border-radius: var(--radius-md); background: rgba(15, 23, 42, 0.6); color: var(--text-primary); border: 1px solid var(--glass-border); outline: none;">
+                            <option value="">Auto-select best model</option>
+                        </select>
+                        <button id="fetchModelsBtn" type="button" class="outline-btn" style="padding: 0 1.5rem;">Fetch</button>
+                    </div>
+                </div>
+                <button id="saveSettingsBtn" class="primary-btn" style="margin-top: 1rem;">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Breakdown Modal -->
+    <div id="breakdownModal" class="modal hidden">
+        <div class="modal-content glass-panel large-modal">
+            <div class="modal-header">
+                <h2>AI Task Breakdown</h2>
+                <button class="close-btn"><span class="material-icons-round">close</span></button>
+            </div>
+            <div class="modal-body">
+                <h3 id="breakdownTaskTitle">Task Title</h3>
+                <div class="loader-container hidden" id="breakdownLoader">
+                    <div class="spinner"></div>
+                    <p>Generating step-by-step plan...</p>
+                </div>
+                <div id="breakdownContent" class="markdown-content">
+                    <!-- AI response injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Marked.js for markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- DOMPurify to prevent XSS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+    <!-- Main Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
